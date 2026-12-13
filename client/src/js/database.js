@@ -17,19 +17,19 @@ export const putDb = async (content) => {
   const db = await openDB('jate', 1);
   const tx = db.transaction('jate', 'readwrite');
   const store = tx.objectStore('jate');
-  const id = await store.put({ content });
+  const id = await store.put({ id: 1, value: content });
   await tx.complete;
-  console.log(`Added item with id ${id} to the jate database`);
+  console.log(`Saved item with id ${id} to the jate database`);
 }
 // TODO: Add logic for a method that gets all the content from the database
 export const getDb = async () => {
   const db = await openDB('jate', 1);
   const tx = db.transaction('jate', 'readonly');
   const store = tx.objectStore('jate');
-  const items = await store.getAll();
+  const item = await store.get(1);
   await tx.complete;
-  console.log(`Retrieved ${items.length} items from the jate database`);
-  return items;
+  console.log('Retrieved the saved content from the jate database');
+  return item?.value;
 }
 
 initdb();
