@@ -5,7 +5,7 @@ const butInstall = document.getElementById('buttonInstall');
 // Check if the PWA is installed
 window.addEventListener('beforeinstallprompt', (event) => {
     event.preventDefault();
-    deferredPrompt = event;
+    window.deferredPrompt = event;
     butInstall.classList.toggle('hidden', false);
 });
 

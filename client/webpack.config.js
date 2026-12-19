@@ -17,7 +17,6 @@ module.exports = () => {
     plugins: [
       new HtmlWebpackPlugin({
         template: './index.html',
-        chunks: ['main'],
       }),
 
       // Create a manifest.json file
