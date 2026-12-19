@@ -23,7 +23,10 @@ h1 {
 #navbar {
   height: var(--navbar-height);
   background-color: var(--primary);
-  box-shadow: 1px 1px 1px rgba(0, 0, 0, 0.1);
+  background-image: linear-gradient(90deg, var(--primary), #1b89bc);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  position: relative;
+  z-index: 10;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -82,6 +85,7 @@ h1 {
 
 .btn {
   text-align: center;
+  font-weight: 600;
   display: inline-block;
   padding: 0.5rem 1.2rem;
   margin: 0;
@@ -107,6 +111,7 @@ h1 {
 .btn.btn-sm {
   font-size: 0.85rem;
   padding: 0.3rem 0.9rem;
+  border-radius: 1rem;
 }
 
 .btn.btn-lg {
